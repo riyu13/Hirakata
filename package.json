@@ -1,0 +1,22 @@
+{
+  "name": "hirakata",
+  "version": "1.0.0",
+  "description": "CSI · Belajar Hiragana & Katakana",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "npx @tailwindcss/cli -i src/input.css -o public/app.css --minify && node --check server.js",
+    "lint": "node --check server.js && node --check public/js/kana-data.js && node --check public/js/storage.js && node --check public/js/stroke-ui.js && node --check public/js/app.js"
+  },
+  "dependencies": {
+    "@k1low/hanzi-writer-data-jp": "^0.8.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "express": "^4.21.2",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data-jp": "^0.0.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
