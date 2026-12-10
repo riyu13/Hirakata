@@ -898,11 +898,12 @@
     inp.disabled = true;
 
     const fb = $('test-feedback');
+    const romajiVariants = q.r.toLowerCase().split('/').map((s) => s.trim());
     let correct = false;
     if (curQMode === 'kana2romaji') {
-      correct = val === q.r.toLowerCase();
+      correct = romajiVariants.includes(val);
     } else if (curQMode === 'audio2kana') {
-      correct = val === q.r.toLowerCase() || val === q.k;
+      correct = romajiVariants.includes(val) || val === q.k;
     } else {
       correct = val === q.k;
     }
