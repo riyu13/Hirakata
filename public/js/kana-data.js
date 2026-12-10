@@ -15,7 +15,7 @@ window.KanaData = (() => {
   const HIRAGANA_DAKU = [
     { k: 'が', r: 'ga' }, { k: 'ぎ', r: 'gi' }, { k: 'ぐ', r: 'gu' }, { k: 'げ', r: 'ge' }, { k: 'ご', r: 'go' },
     { k: 'ざ', r: 'za' }, { k: 'じ', r: 'ji' }, { k: 'ず', r: 'zu' }, { k: 'ぜ', r: 'ze' }, { k: 'ぞ', r: 'zo' },
-    { k: 'だ', r: 'da' }, { k: 'ぢ', r: 'di' }, { k: 'づ', r: 'du' }, { k: 'で', r: 'de' }, { k: 'ど', r: 'do' },
+    { k: 'だ', r: 'da' }, { k: 'ぢ', r: 'di/ji' }, { k: 'づ', r: 'du/tzu' }, { k: 'で', r: 'de' }, { k: 'ど', r: 'do' },
     { k: 'ば', r: 'ba' }, { k: 'び', r: 'bi' }, { k: 'ぶ', r: 'bu' }, { k: 'べ', r: 'be' }, { k: 'ぼ', r: 'bo' },
     { k: 'ぱ', r: 'pa' }, { k: 'ぴ', r: 'pi' }, { k: 'ぷ', r: 'pu' }, { k: 'ぺ', r: 'pe' }, { k: 'ぽ', r: 'po' }
   ];
@@ -50,7 +50,7 @@ window.KanaData = (() => {
   const KATAKANA_DAKU = [
     { k: 'ガ', r: 'ga' }, { k: 'ギ', r: 'gi' }, { k: 'グ', r: 'gu' }, { k: 'ゲ', r: 'ge' }, { k: 'ゴ', r: 'go' },
     { k: 'ザ', r: 'za' }, { k: 'ジ', r: 'ji' }, { k: 'ズ', r: 'zu' }, { k: 'ゼ', r: 'ze' }, { k: 'ゾ', r: 'zo' },
-    { k: 'ダ', r: 'da' }, { k: 'ヂ', r: 'di' }, { k: 'ヅ', r: 'du' }, { k: 'デ', r: 'de' }, { k: 'ド', r: 'do' },
+    { k: 'ダ', r: 'da' }, { k: 'ヂ', r: 'di/ji' }, { k: 'ヅ', r: 'du/tzu' }, { k: 'デ', r: 'de' }, { k: 'ド', r: 'do' },
     { k: 'バ', r: 'ba' }, { k: 'ビ', r: 'bi' }, { k: 'ブ', r: 'bu' }, { k: 'ベ', r: 'be' }, { k: 'ボ', r: 'bo' },
     { k: 'パ', r: 'pa' }, { k: 'ピ', r: 'pi' }, { k: 'プ', r: 'pu' }, { k: 'ペ', r: 'pe' }, { k: 'ポ', r: 'po' }
   ];

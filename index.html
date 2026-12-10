@@ -150,12 +150,40 @@
             <div id="fc-card-inner" class="fc-inner">
               <!-- Front -->
               <div class="fc-face bg-base-100 border border-base-300 rounded-xl shadow-sm flex flex-col items-center justify-center p-6">
+                <button
+                  type="button"
+                  id="fc-audio-front-btn"
+                  aria-label="Putar suara karakter"
+                  title="Putar suara (Tekan S)"
+                  class="btn btn-outline btn-secondary btn-xs absolute top-3 left-3 px-3 gap-1.5"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span>Suara</span>
+                </button>
                 <div id="fc-badge" class="absolute top-4 right-4 text-xs text-base-content/60 font-medium">Hiragana</div>
                 <div id="fc-kana" class="font-kana text-8xl text-primary leading-none">あ</div>
                 <div class="absolute bottom-4 text-xs text-base-content/50">Ketuk kartu atau tekan Spasi</div>
               </div>
               <!-- Back -->
               <div class="fc-face fc-back bg-primary text-primary-content rounded-xl shadow-sm flex flex-col items-center justify-center p-6">
+                <button
+                  type="button"
+                  id="fc-audio-back-btn"
+                  aria-label="Putar suara pelafalan"
+                  title="Putar suara (Tekan S)"
+                  class="btn btn-secondary btn-xs absolute top-3 left-3 px-3 gap-1.5 text-white"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <span>Suara</span>
+                </button>
                 <div id="fc-badge-back" class="absolute top-4 right-4 text-xs text-primary-content/70 font-medium">Hiragana</div>
                 <div id="fc-romaji" class="font-kana text-5xl font-bold tracking-wide">a</div>
                 <div class="mt-2 text-xs text-primary-content/70">Pelafalan Romaji</div>
@@ -163,11 +191,18 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
             <button type="button" id="fc-prev-btn" class="btn btn-outline btn-primary btn-sm px-4 whitespace-nowrap">
               ← Sebelum
             </button>
-            <button type="button" id="fc-shuffle-btn" class="btn btn-outline btn-secondary btn-sm px-4 whitespace-nowrap">
+            <button type="button" id="fc-audio-action-btn" class="btn btn-outline btn-secondary btn-sm px-4 whitespace-nowrap gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Putar Suara</span>
+            </button>
+            <button type="button" id="fc-shuffle-btn" class="btn btn-outline btn-primary btn-sm px-4 whitespace-nowrap">
               Acak Dek
             </button>
             <button type="button" id="fc-next-btn" class="btn btn-primary btn-sm px-4 whitespace-nowrap">
@@ -281,9 +316,14 @@
                       <div id="table-insp-meta" class="text-xs text-base-content/65">Hiragana · 3 goresan</div>
                     </div>
                   </div>
-                  <button type="button" id="table-go-write-btn" class="btn btn-secondary btn-sm text-white whitespace-nowrap">
-                    Latih Menulis
-                  </button>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="table-audio-btn" class="btn btn-outline btn-primary btn-sm whitespace-nowrap" title="Putar suara pelafalan">
+                      Suara
+                    </button>
+                    <button type="button" id="table-go-write-btn" class="btn btn-secondary btn-sm text-white whitespace-nowrap">
+                      Latih Menulis
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Animated Stroke Player -->
@@ -446,8 +486,13 @@
                       <div id="write-info-meta" class="text-xs text-base-content/65">Hiragana · Dasar · 3 goresan</div>
                     </div>
                   </div>
-                  <div id="write-mastery-status" class="text-xs font-medium text-base-content/65 text-right">
-                    Belum dilatih
+                  <div class="flex flex-col items-end gap-1">
+                    <button type="button" id="write-audio-btn" class="btn btn-outline btn-primary btn-xs whitespace-nowrap">
+                      Putar Suara
+                    </button>
+                    <div id="write-mastery-status" class="text-xs font-medium text-base-content/65 text-right">
+                      Belum dilatih
+                    </div>
                   </div>
                 </div>
 
@@ -516,6 +561,7 @@
                   <div class="flex flex-wrap gap-2">
                     <button type="button" class="setup-opt btn btn-sm btn-primary" data-group="qtype" data-val="kana2romaji">Kana → Romaji</button>
                     <button type="button" class="setup-opt btn btn-sm btn-outline btn-primary" data-group="qtype" data-val="romaji2kana">Romaji → Kana</button>
+                    <button type="button" class="setup-opt btn btn-sm btn-outline btn-primary" data-group="qtype" data-val="audio2kana">Ujian Suara (Dengar → Kana)</button>
                     <button type="button" class="setup-opt btn btn-sm btn-outline btn-primary" data-group="qtype" data-val="mixed">Campur</button>
                   </div>
                 </div>
@@ -563,6 +609,25 @@
               <div class="text-center py-2">
                 <div id="test-q-label" class="text-xs font-medium text-base-content/65 mb-2">Apa romaji dari karakter ini?</div>
                 <div id="test-q-display" class="font-kana text-7xl font-bold text-primary leading-none">あ</div>
+                <div id="test-audio-box" class="hidden flex flex-col items-center gap-3 py-2">
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" id="test-audio-play-btn" class="btn btn-secondary text-white px-5 gap-2">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                      <span>Putar Suara</span>
+                    </button>
+                    <button type="button" id="test-audio-slow-btn" class="btn btn-outline btn-primary px-4">
+                      Pelan (0.65×)
+                    </button>
+                  </div>
+                  <div id="test-audio-hint" class="text-xs text-base-content/60">
+                    Klik Putar Suara atau tekan tombol R untuk mengulang
+                  </div>
+                  <div id="test-audio-warn" class="hidden alert alert-warning text-xs py-2"></div>
+                </div>
               </div>
 
               <div id="test-options" class="grid grid-cols-2 gap-3"></div>
@@ -803,6 +868,7 @@
 
   <script src="./public/vendor/hanzi-writer.min.js"></script>
   <script src="./public/js/kana-data.js"></script>
+  <script src="./public/js/audio-ui.js"></script>
   <script src="./public/js/storage.js"></script>
   <script src="./public/js/stroke-ui.js"></script>
   <script src="./public/js/app.js"></script>

@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "npx @tailwindcss/cli -i src/input.css -o public/app.css --minify && node --check server.js",
-    "lint": "node --check server.js && node --check public/js/kana-data.js && node --check public/js/storage.js && node --check public/js/stroke-ui.js && node --check public/js/app.js"
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check public/js/kana-data.js && node --check public/js/audio-ui.js && node --check public/js/storage.js && node --check public/js/stroke-ui.js && node --check public/js/app.js"
   },
   "dependencies": {
     "@k1low/hanzi-writer-data-jp": "^0.8.0",

@@ -1,5 +1,5 @@
 (() => {
-  const { KanaData, CSIStorage, StrokeUI } = window;
+  const { KanaData, KanaAudio, CSIStorage, StrokeUI } = window;
 
   let currentScreen = 'flashcard';
   let strokeReady = false;
@@ -246,8 +246,19 @@
     showCard();
   }
 
+  function playFlashcardAudio() {
+    if (!deck.length) return;
+    KanaAudio.speak(deck[deckIdx].k);
+  }
+
   ['fc-hiragana', 'fc-katakana', 'fc-dakuten', 'fc-combo'].forEach((id) => {
     $(id).addEventListener('change', buildDeck);
+  });
+  ['fc-audio-front-btn', 'fc-audio-back-btn', 'fc-audio-action-btn'].forEach((id) => {
+    $(id).addEventListener('click', (e) => {
+      e.stopPropagation();
+      playFlashcardAudio();
+    });
   });
   $('fc-card-wrap').addEventListener('click', flipCard);
   $('fc-card-wrap').addEventListener('keydown', (e) => {
@@ -276,9 +287,18 @@
     if (currentScreen === 'flashcard') {
       if (e.key === 'ArrowRight') nextCard();
       if (e.key === 'ArrowLeft') prevCard();
+      if (e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        playFlashcardAudio();
+      }
       if (e.key === ' ' && document.activeElement !== $('fc-card-wrap')) {
         e.preventDefault();
         flipCard();
+      }
+    } else if (currentScreen === 'test' && !$('test-active').classList.contains('hidden')) {
+      if ((e.key === 'r' || e.key === 'R') && curQMode === 'audio2kana' && document.activeElement !== $('test-type-inp')) {
+        e.preventDefault();
+        playTestAudio(0.88);
       }
     }
   });
@@ -401,8 +421,16 @@
     const speed = parseFloat($('table-anim-speed').value) || 1;
     tableAnimator = tableAnimator.setSpeed(speed);
   });
+  $('table-audio-btn').addEventListener('click', () => {
+    KanaAudio.speak(selectedTableKana);
+  });
   $('table-go-write-btn').addEventListener('click', () => {
     jumpToWriteChar(selectedTableKana);
+  });
+  $('write-audio-btn').addEventListener('click', () => {
+    if (writePool.length && writePool[writeIdx]) {
+      KanaAudio.speak(writePool[writeIdx].k);
+    }
   });
 
   // ─── 3. LATIHAN MENULIS SCREEN ───
@@ -729,6 +757,20 @@
     return testCfg.qtype;
   }
 
+  function playTestAudio(rate = 0.88) {
+    if (testIdx >= testQ.length) return;
+    const q = testQ[testIdx];
+    const warnEl = $('test-audio-warn');
+    warnEl.classList.add('hidden');
+    KanaAudio.speak(q.k, {
+      rate,
+      onNoVoice: (msg) => {
+        warnEl.textContent = msg;
+        warnEl.classList.remove('hidden');
+      }
+    });
+  }
+
   function showTestQ() {
     if (testIdx >= testQ.length) {
       showResult();
@@ -745,13 +787,26 @@
     $('test-feedback').className = 'min-h-[1.5rem] text-center text-sm font-medium';
 
     const display = $('test-q-display');
+    const audioBox = $('test-audio-box');
     const label = $('test-q-label');
+    const scriptName = q.type.startsWith('Hiragana') ? 'Hiragana' : 'Katakana';
 
     if (curQMode === 'kana2romaji') {
+      display.classList.remove('hidden');
+      audioBox.classList.add('hidden');
       label.textContent = 'Apa pelafalan romaji dari karakter ini?';
       display.className = 'font-kana text-7xl font-bold text-primary leading-none';
       display.textContent = q.k;
+    } else if (curQMode === 'audio2kana') {
+      display.classList.add('hidden');
+      audioBox.classList.remove('hidden');
+      label.textContent = testCfg.anstype === 'multiple'
+        ? `Dengarkan suara lalu pilih karakter ${scriptName} yang tepat:`
+        : `Dengarkan suara lalu ketik romaji atau karakter ${scriptName}:`;
+      setTimeout(() => playTestAudio(0.88), 120);
     } else {
+      display.classList.remove('hidden');
+      audioBox.classList.add('hidden');
       label.textContent = 'Karakter mana yang sesuai dengan romaji ini?';
       display.className = 'font-mono-num text-5xl font-bold text-primary leading-none';
       display.textContent = q.r;
@@ -766,7 +821,13 @@
       $('test-type-wrap').classList.remove('hidden');
       const inp = $('test-type-inp');
       inp.value = '';
-      inp.placeholder = curQMode === 'kana2romaji' ? 'Ketik romaji...' : 'Ketik kana (contoh: あ / ア)...';
+      if (curQMode === 'kana2romaji') {
+        inp.placeholder = 'Ketik romaji...';
+      } else if (curQMode === 'audio2kana') {
+        inp.placeholder = 'Ketik romaji (contoh: ka) atau kana...';
+      } else {
+        inp.placeholder = 'Ketik kana (contoh: あ / ア)...';
+      }
       inp.className = 'input input-bordered flex-1 font-mono-num bg-base-100 focus:border-primary';
       inp.disabled = false;
       inp.focus();
@@ -812,7 +873,7 @@
     const fb = $('test-feedback');
     if (correct) {
       testCorrect += 1;
-      fb.textContent = '✓ Benar!';
+      fb.textContent = `✓ Benar! ${q.k} (${q.r})`;
       fb.classList.add('text-success');
     } else {
       btn.classList.remove('btn-outline', 'border-base-300', 'bg-base-100');
@@ -837,13 +898,19 @@
     inp.disabled = true;
 
     const fb = $('test-feedback');
-    const expected = curQMode === 'kana2romaji' ? q.r : q.k;
-    const correct = val === expected.toLowerCase();
+    let correct = false;
+    if (curQMode === 'kana2romaji') {
+      correct = val === q.r.toLowerCase();
+    } else if (curQMode === 'audio2kana') {
+      correct = val === q.r.toLowerCase() || val === q.k;
+    } else {
+      correct = val === q.k;
+    }
 
     if (correct) {
       testCorrect += 1;
       inp.classList.add('input-success');
-      fb.textContent = '✓ Benar!';
+      fb.textContent = `✓ Benar! ${q.k} (${q.r})`;
       fb.classList.add('text-success');
     } else {
       inp.classList.add('input-error');
@@ -858,6 +925,8 @@
   }
 
   $('start-test-btn').addEventListener('click', startTest);
+  $('test-audio-play-btn').addEventListener('click', () => playTestAudio(0.88));
+  $('test-audio-slow-btn').addEventListener('click', () => playTestAudio(0.65));
   $('test-check-typed-btn').addEventListener('click', checkTyped);
   $('test-type-inp').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -874,7 +943,12 @@
     const pct = Math.round((testCorrect / testQ.length) * 100);
     const typeLabels = { both: 'Hiragana + Katakana', hiragana: 'Hiragana', katakana: 'Katakana' };
     const levelLabels = { basic: 'Dasar', dakuten: '+ Dakuten', all: 'Semua' };
-    const modeLabels = { kana2romaji: 'Kana → Romaji', romaji2kana: 'Romaji → Kana', mixed: 'Campur' };
+    const modeLabels = {
+      kana2romaji: 'Kana → Romaji',
+      romaji2kana: 'Romaji → Kana',
+      audio2kana: 'Ujian Suara',
+      mixed: 'Campur'
+    };
 
     // Save result into browser localStorage
     const saved = CSIStorage.saveTestResult({
