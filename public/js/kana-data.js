@@ -75,7 +75,7 @@ window.KanaData = (() => {
   async function loadStrokeBundle() {
     if (strokeBundleCache) return strokeBundleCache;
     if (!strokeBundlePromise) {
-      strokeBundlePromise = fetch('/data/kana-strokes.json')
+      strokeBundlePromise = fetch('./public/data/kana-strokes.json')
         .then((res) => {
           if (!res.ok) throw new Error('Gagal memuat data urutan goresan');
           return res.json();
