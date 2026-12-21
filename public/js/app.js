@@ -1,5 +1,5 @@
 (() => {
-  const { KanaData, KanaAudio, CSIStorage, StrokeUI } = window;
+  const { KanaData, KanaAudio, CSIStorage, StrokeUI, MatchGame, ReadingPractice } = window;
 
   let currentScreen = 'flashcard';
   let strokeReady = false;
@@ -121,21 +121,48 @@
     syncAuthUI();
   });
 
+  const SCREEN_LABELS = {
+    flashcard: 'Flashcard',
+    table: 'Tabel & Urutan',
+    write: 'Latihan Menulis',
+    reading: 'Membaca',
+    match: 'Game',
+    test: 'Tes',
+    history: 'Riwayat'
+  };
+
+  function setMenuOpen(open) {
+    const panel = $('nav-menu-panel');
+    const btn = $('nav-menu-btn');
+    if (!panel || !btn) return;
+    panel.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   // ─── SCREEN NAVIGATION ───
   function showScreen(name) {
+    if (currentScreen === 'match' && name !== 'match' && MatchGame) {
+      MatchGame.pauseTimerIfPlaying();
+    }
+    if (currentScreen === 'reading' && name !== 'reading' && ReadingPractice) {
+      ReadingPractice.pauseIfActive();
+    }
     currentScreen = name;
     document.querySelectorAll('.screen').forEach((el) => el.classList.add('hidden'));
     const target = $('screen-' + name);
     if (target) target.classList.remove('hidden');
 
+    const menuLabel = $('nav-menu-label');
+    if (menuLabel) {
+      menuLabel.textContent = SCREEN_LABELS[name] || 'Menu';
+    }
+
     document.querySelectorAll('.nav-tab').forEach((btn) => {
       const isMatch = btn.dataset.screen === name;
-      btn.classList.toggle('border-secondary', isMatch);
-      btn.classList.toggle('text-primary', isMatch);
-      btn.classList.toggle('font-semibold', isMatch);
-      btn.classList.toggle('border-transparent', !isMatch);
-      btn.classList.toggle('text-base-content/70', !isMatch);
+      btn.classList.toggle('is-active', isMatch);
     });
+
+    setMenuOpen(false);
 
     if (name === 'table') {
       ensureStrokeReady().then(() => {
@@ -146,6 +173,14 @@
       ensureStrokeReady().then(() => {
         initWriteScreen();
       });
+    } else if (name === 'reading' && ReadingPractice) {
+      ReadingPractice.init({
+        onViewHistory: () => showScreen('history')
+      });
+    } else if (name === 'match' && MatchGame) {
+      MatchGame.init({
+        onViewHistory: () => showScreen('history')
+      });
     } else if (name === 'test') {
       $('test-setup-user').textContent = CSIStorage.getCurrentUser() || '-';
     } else if (name === 'history') {
@@ -153,10 +188,46 @@
     }
   }
 
+  const navMenuBtn = $('nav-menu-btn');
+  if (navMenuBtn) {
+    navMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const panel = $('nav-menu-panel');
+      const isHidden = panel.classList.contains('hidden');
+      setMenuOpen(isHidden);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = $('nav-menu-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenuOpen(false);
+  });
+
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (!CSIStorage.getCurrentUser()) return;
-      showScreen(btn.dataset.screen);
+      const targetScreen = btn.dataset.screen;
+      const label = SCREEN_LABELS[targetScreen] || btn.textContent.trim();
+      setMenuOpen(false);
+      if (!CSIStorage.getCurrentUser()) {
+        currentScreen = targetScreen;
+        const menuLabel = $('nav-menu-label');
+        if (menuLabel) menuLabel.textContent = label;
+        const errEl = $('login-gate-error');
+        if (errEl) {
+          errEl.textContent = `Masukkan nama Anda terlebih dahulu untuk membuka menu ${label}.`;
+          errEl.classList.remove('hidden');
+        }
+        const nameInp = $('login-name-input');
+        if (nameInp) nameInp.focus();
+        return;
+      }
+      showScreen(targetScreen);
     });
   });
 
@@ -1076,6 +1147,65 @@
       });
     }
 
+    const matchRecords = historyScope === 'current'
+      ? CSIStorage.getMatchHistory(currentUser)
+      : CSIStorage.getAllMatchHistory();
+    const matchTbody = $('history-match-tbody');
+    const matchEmpty = $('history-match-empty');
+    matchTbody.innerHTML = '';
+
+    if (!matchRecords.length) {
+      matchEmpty.classList.remove('hidden');
+    } else {
+      matchEmpty.classList.add('hidden');
+      matchRecords.forEach((rec) => {
+        const mm = String(Math.floor((rec.durationSec || 0) / 60)).padStart(2, '0');
+        const ss = String((rec.durationSec || 0) % 60).padStart(2, '0');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="font-mono-num whitespace-nowrap">${escapeHtml(formatDateTime(rec.dateISO))}</td>
+          <td class="font-medium text-primary">${escapeHtml(rec.userName)}</td>
+          <td>${escapeHtml(rec.categoryLabel)}</td>
+          <td class="text-base-content/70">${escapeHtml(rec.modeLabel)}</td>
+          <td class="text-right font-mono-num">${rec.matched}/${rec.total}</td>
+          <td class="text-right font-mono-num">${rec.mistakes}/3</td>
+          <td class="text-right font-mono-num">${mm}:${ss}</td>
+          <td class="font-semibold ${rec.won ? 'text-success' : 'text-error'}">${rec.won ? '✓ Selesai' : '✗ Gagal 3×'}</td>
+        `;
+        matchTbody.appendChild(tr);
+      });
+    }
+
+    const readingRecords = historyScope === 'current'
+      ? CSIStorage.getReadingHistory(currentUser)
+      : CSIStorage.getAllReadingHistory();
+    const readingTbody = $('history-reading-tbody');
+    const readingEmpty = $('history-reading-empty');
+    if (readingTbody && readingEmpty) {
+      readingTbody.innerHTML = '';
+      if (!readingRecords.length) {
+        readingEmpty.classList.remove('hidden');
+      } else {
+        readingEmpty.classList.add('hidden');
+        readingRecords.forEach((rec) => {
+          const mm = String(Math.floor((rec.durationSec || 0) / 60)).padStart(2, '0');
+          const ss = String((rec.durationSec || 0) % 60).padStart(2, '0');
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="font-mono-num whitespace-nowrap">${escapeHtml(formatDateTime(rec.dateISO))}</td>
+            <td class="font-medium text-primary">${escapeHtml(rec.userName)}</td>
+            <td>${escapeHtml(rec.passageTitle)}</td>
+            <td class="text-base-content/70">${escapeHtml(rec.levelLabel)}</td>
+            <td class="text-right font-mono-num">${rec.matched}/${rec.total}</td>
+            <td class="text-right font-mono-num font-semibold ${rec.accuracy >= 80 ? 'text-success' : rec.accuracy >= 50 ? 'text-primary' : 'text-error'}">${rec.accuracy}%</td>
+            <td class="text-right font-mono-num">${rec.cpm || 0}/mnt</td>
+            <td class="text-right font-mono-num">${mm}:${ss}</td>
+          `;
+          readingTbody.appendChild(tr);
+        });
+      }
+    }
+
     const writingList = $('history-writing-list');
     writingList.innerHTML = '';
     if (!masteryKeys.length) {
@@ -1125,9 +1255,13 @@
     if (historyScope === 'current') {
       CSIStorage.clearTestHistory(user);
       CSIStorage.clearWritingMastery(user);
+      CSIStorage.clearMatchHistory(user);
+      CSIStorage.clearReadingHistory(user);
     } else {
       CSIStorage.clearTestHistory();
       CSIStorage.clearWritingMastery();
+      CSIStorage.clearMatchHistory();
+      CSIStorage.clearReadingHistory();
     }
     $('clear-history-modal').close();
     updateWritingProgressBar();

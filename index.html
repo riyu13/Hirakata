@@ -12,59 +12,86 @@
 </head>
 <body class="bg-base-200 text-base-content antialiased min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar (3-zone contract) -->
+  <!-- Top Navigation Bar (Single Unified Row) -->
   <header class="bg-base-100 border-b border-base-300 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
-      <!-- Zone 1: Brand Wordmark + CSI Logo -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark + CSI Logo -->
       <a href="#flashcard" id="brand-link" class="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded">
         <img src="./public/assets/aistudio/image_77a76dc4.png" alt="CSI Career Support Indonesia" referrerpolicy="no-referrer" class="h-9 w-auto object-contain" />
         <span class="font-bold text-lg tracking-tight text-primary">CSI Hirakata</span>
       </a>
 
-      <!-- Zone 2: Primary Nav Links (Desktop) -->
-      <nav id="desktop-nav" class="hidden md:flex items-center gap-6" aria-label="Navigasi Utama">
-        <button type="button" data-screen="flashcard" class="nav-tab py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-secondary text-primary transition-colors cursor-pointer">
-          Flashcard
-        </button>
-        <button type="button" data-screen="table" class="nav-tab py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 hover:text-primary transition-colors cursor-pointer">
-          Tabel &amp; Urutan
-        </button>
-        <button type="button" data-screen="write" class="nav-tab py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 hover:text-primary transition-colors cursor-pointer">
-          Latihan Menulis
-        </button>
-        <button type="button" data-screen="test" class="nav-tab py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 hover:text-primary transition-colors cursor-pointer">
-          Tes
-        </button>
-        <button type="button" data-screen="history" class="nav-tab py-2 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 hover:text-primary transition-colors cursor-pointer">
-          Riwayat
-        </button>
-      </nav>
+      <!-- Right Actions: Single Unified Menu Dropdown + Profile Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="nav-menu-wrap" class="nav-menu-wrap">
+          <button
+            type="button"
+            id="nav-menu-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="nav-menu-panel"
+            class="btn btn-sm btn-primary whitespace-nowrap shrink-0 gap-1.5"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span id="nav-menu-label">Flashcard</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
 
-      <!-- Zone 3: Primary Action (User Login / Profile Switch) -->
-      <div class="flex items-center shrink-0">
+          <nav id="nav-menu-panel" class="nav-menu-panel hidden" role="menu" aria-label="Menu Utama">
+            <div class="nav-menu-group">
+              <div class="nav-menu-heading">Belajar</div>
+              <button type="button" role="menuitem" data-screen="flashcard" class="nav-tab nav-menu-item is-active">
+                <span>Flashcard</span>
+                <span class="nav-menu-sub">Kartu &amp; Suara</span>
+              </button>
+              <button type="button" role="menuitem" data-screen="table" class="nav-tab nav-menu-item">
+                <span>Tabel &amp; Urutan</span>
+                <span class="nav-menu-sub">Goresan Kana</span>
+              </button>
+            </div>
+
+            <div class="nav-menu-divider"></div>
+
+            <div class="nav-menu-group">
+              <div class="nav-menu-heading">Latihan &amp; Game</div>
+              <button type="button" role="menuitem" data-screen="write" class="nav-tab nav-menu-item">
+                <span>Latihan Menulis</span>
+                <span class="nav-menu-sub">Terpandu &amp; Bebas</span>
+              </button>
+              <button type="button" role="menuitem" data-screen="reading" class="nav-tab nav-menu-item">
+                <span>Membaca</span>
+                <span class="nav-menu-sub">Mikrofon &amp; Cerita</span>
+              </button>
+              <button type="button" role="menuitem" data-screen="match" class="nav-tab nav-menu-item">
+                <span>Game</span>
+                <span class="nav-menu-sub">Mencocokkan</span>
+              </button>
+            </div>
+
+            <div class="nav-menu-divider"></div>
+
+            <div class="nav-menu-group">
+              <div class="nav-menu-heading">Evaluasi</div>
+              <button type="button" role="menuitem" data-screen="test" class="nav-tab nav-menu-item">
+                <span>Tes</span>
+                <span class="nav-menu-sub">Kana &amp; Suara</span>
+              </button>
+              <button type="button" role="menuitem" data-screen="history" class="nav-tab nav-menu-item">
+                <span>Riwayat</span>
+                <span class="nav-menu-sub">Skor &amp; Progres</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+
         <button type="button" id="nav-user-btn" class="btn btn-sm btn-outline btn-primary whitespace-nowrap shrink-0">
           Masuk
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Secondary Nav Strip -->
-    <div id="mobile-nav" class="md:hidden border-t border-base-300 bg-base-100 px-3 overflow-x-auto">
-      <div class="flex items-center gap-4 min-w-max">
-        <button type="button" data-screen="flashcard" class="nav-tab py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 border-secondary text-primary cursor-pointer">
-          Flashcard
-        </button>
-        <button type="button" data-screen="table" class="nav-tab py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 cursor-pointer">
-          Tabel &amp; Urutan
-        </button>
-        <button type="button" data-screen="write" class="nav-tab py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 cursor-pointer">
-          Latihan Menulis
-        </button>
-        <button type="button" data-screen="test" class="nav-tab py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 cursor-pointer">
-          Tes
-        </button>
-        <button type="button" data-screen="history" class="nav-tab py-2.5 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 border-transparent text-base-content/70 cursor-pointer">
-          Riwayat
         </button>
       </div>
     </div>
@@ -723,6 +750,407 @@
         </div>
       </section>
 
+      <!-- ─── 4B. GAME MENCOCOKKAN SCREEN ─── -->
+      <section id="screen-match" class="screen hidden">
+        <!-- Setup / Title Menu -->
+        <div id="match-setup-view" class="max-w-2xl mx-auto">
+          <div class="card bg-base-100 border border-base-300 shadow-sm">
+            <div class="card-body p-6 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-base-300 pb-4">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-primary">Game Mencocokkan Kana</h2>
+                  <p class="text-sm text-base-content/70">Cocokkan pasangan yang tepat. Jika gagal 3×, permainan mengulangi dari awal.</p>
+                </div>
+                <div class="text-xs text-base-content/70">
+                  Peserta: <span id="match-setup-user" class="font-semibold text-primary">-</span>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <div class="text-xs font-semibold text-base-content/70">Mode Mencocokkan</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" class="match-mode-opt btn btn-sm btn-primary" data-val="kana2romaji">Kana ↔ Romaji</button>
+                    <button type="button" class="match-mode-opt btn btn-sm btn-outline btn-primary" data-val="hira2kata">Hiragana ↔ Katakana</button>
+                    <button type="button" class="match-mode-opt btn btn-sm btn-outline btn-primary" data-val="audio2kana">Suara ↔ Kana</button>
+                  </div>
+                </div>
+
+                <div id="match-script-group" class="space-y-1.5">
+                  <div class="text-xs font-semibold text-base-content/70">Aksara</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" class="match-script-opt btn btn-sm btn-primary" data-val="hiragana">Hiragana</button>
+                    <button type="button" class="match-script-opt btn btn-sm btn-outline btn-primary" data-val="katakana">Katakana</button>
+                    <button type="button" class="match-script-opt btn btn-sm btn-outline btn-primary" data-val="both">Hiragana + Katakana</button>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-semibold text-base-content/70">Pilihan Huruf</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" class="match-cat-opt btn btn-sm btn-primary" data-val="five">Setiap 5 Huruf</button>
+                    <button type="button" class="match-cat-opt btn btn-sm btn-outline btn-primary" data-val="basic">Huruf Dasar (46)</button>
+                    <button type="button" class="match-cat-opt btn btn-sm btn-outline btn-primary" data-val="dakuten">Dakuten (25)</button>
+                    <button type="button" class="match-cat-opt btn btn-sm btn-outline btn-primary" data-val="combo">Kombinasi (33)</button>
+                    <button type="button" class="match-cat-opt btn btn-sm btn-outline btn-primary" data-val="all">Semua (104)</button>
+                  </div>
+                </div>
+
+                <!-- Sub-picker for Setiap 5 Huruf -->
+                <div id="match-row-picker-wrap" class="space-y-3 p-4 rounded-lg bg-base-200 border border-base-300">
+                  <div class="text-xs font-semibold text-primary">Pilih Baris Huruf:</div>
+                  <div id="match-row-picker" class="space-y-4"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-base-300">
+                <div id="match-setup-summary" class="font-mono-num text-xs text-base-content/70">5 pasangan · 1 ronde · Maks. 3 kesalahan</div>
+                <button type="button" id="match-start-btn" class="btn btn-secondary text-white px-5 whitespace-nowrap">
+                  Mulai Game →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Play View -->
+        <div id="match-play-view" class="hidden max-w-2xl mx-auto">
+          <div class="card bg-base-100 border border-base-300 shadow-sm">
+            <div class="card-body p-5 sm:p-6 space-y-5">
+              <!-- HUD Bar -->
+              <div class="space-y-3 border-b border-base-300 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div id="match-hud-title" class="text-sm font-bold text-primary">Per 5 Huruf · Kana ↔ Romaji</div>
+                    <div id="match-hud-round" class="font-mono-num text-xs text-base-content/65">Ronde 1 / 1</div>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <span id="match-hud-lives" class="match-lives font-mono-num text-sm font-semibold text-primary">♥♥♥ · Salah: 0 / 3</span>
+                    <span id="match-hud-timer" class="font-mono-num text-sm font-semibold text-base-content/75">00:00</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-mono-num text-base-content/70">
+                    <span id="match-round-badge">Ronde 1: Hiragana (5 pasangan)</span>
+                    <span id="match-hud-matched">Tercocokkan: 0 / 5</span>
+                  </div>
+                  <progress id="match-progress-bar" class="progress progress-secondary w-full" value="0" max="5"></progress>
+                </div>
+              </div>
+
+              <!-- 2-Column Matching Board -->
+              <div class="match-board">
+                <div class="space-y-2">
+                  <div id="match-col-left-title" class="text-xs font-semibold text-center text-base-content/65">Hiragana</div>
+                  <div id="match-col-left" class="match-col"></div>
+                </div>
+                <div class="space-y-2">
+                  <div id="match-col-right-title" class="text-xs font-semibold text-center text-base-content/65">Romaji</div>
+                  <div id="match-col-right" class="match-col"></div>
+                </div>
+              </div>
+
+              <div id="match-feedback" class="min-h-[2.5rem] flex items-center justify-center text-sm font-medium text-center px-3 py-2 rounded-lg bg-base-200 text-base-content/75">
+                Pilih satu kartu di kolom kiri dan pasangannya di kolom kanan.
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-base-300">
+                <button type="button" id="match-back-setup-btn" class="btn btn-ghost btn-sm">← Pengaturan</button>
+                <button type="button" id="match-restart-btn" class="btn btn-outline btn-primary btn-sm">Ulangi dari Awal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over View (3 Strikes) -->
+        <div id="match-gameover-view" class="hidden max-w-xl mx-auto">
+          <div class="card bg-base-100 border border-base-300 shadow-sm">
+            <div class="card-body p-6 sm:p-8 text-center space-y-5">
+              <div class="space-y-1">
+                <div class="font-kana text-5xl font-bold text-error">残念</div>
+                <h3 class="text-2xl font-bold text-error">✗ Gagal 3× — Ulangi dari Awal</h3>
+                <p class="text-sm text-base-content/75">
+                  Peserta <span id="match-go-user" class="font-semibold text-primary">-</span> mencapai batas 3 kesalahan.
+                </p>
+                <p id="match-go-meta" class="text-xs text-base-content/65"></p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Tercocokkan</div>
+                  <div id="match-go-progress" class="font-mono-num text-lg font-bold text-primary">0 / 0</div>
+                </div>
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Posisi</div>
+                  <div id="match-go-round" class="font-mono-num text-sm font-bold text-primary">Ronde 1 / 1</div>
+                </div>
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Waktu</div>
+                  <div id="match-go-time" class="font-mono-num text-lg font-bold text-primary">00:00</div>
+                </div>
+              </div>
+
+              <div class="text-left bg-base-200 border border-base-300 rounded-lg p-4 space-y-2">
+                <div class="text-xs font-semibold text-base-content/70">Catatan 3 Kesalahan Anda</div>
+                <div id="match-go-wrongs" class="space-y-2"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button type="button" id="match-go-retry-btn" class="btn btn-secondary text-white">Ulangi dari Awal</button>
+                <button type="button" id="match-go-setup-btn" class="btn btn-outline btn-primary">Ubah Pilihan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory View -->
+        <div id="match-victory-view" class="hidden max-w-xl mx-auto">
+          <div class="card bg-base-100 border border-base-300 shadow-sm">
+            <div class="card-body p-6 sm:p-8 text-center space-y-5">
+              <div class="space-y-1">
+                <div class="font-kana text-5xl font-bold text-secondary">合格</div>
+                <h3 class="text-2xl font-bold text-primary">Semua Berhasil Dicocokkan!</h3>
+                <p class="text-sm text-base-content/75">
+                  Peserta: <span id="match-win-user" class="font-semibold text-primary">-</span>
+                </p>
+                <p id="match-win-meta" class="text-xs text-base-content/65"></p>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Pasangan</div>
+                  <div id="match-win-score" class="font-mono-num text-lg font-bold text-primary">0 / 0</div>
+                </div>
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Kesalahan</div>
+                  <div id="match-win-mistakes" class="font-mono-num text-lg font-bold text-secondary">0 / 3</div>
+                </div>
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Waktu</div>
+                  <div id="match-win-time" class="font-mono-num text-lg font-bold text-primary">00:00</div>
+                </div>
+                <div class="p-3 rounded-lg bg-base-200">
+                  <div class="text-xs text-base-content/65">Tercepat</div>
+                  <div id="match-win-best" class="font-mono-num text-lg font-bold text-success">00:00</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button type="button" id="match-win-retry-btn" class="btn btn-secondary text-white">Main Lagi</button>
+                <button type="button" id="match-win-setup-btn" class="btn btn-outline btn-primary">Ubah Pilihan</button>
+                <button type="button" id="match-win-history-btn" class="btn btn-ghost text-primary">Lihat Riwayat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 4C. LATIHAN MEMBACA (MIKROFON) SCREEN ─── -->
+      <section id="screen-reading" class="screen hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-base-300">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-primary">Latihan Membaca dengan Mikrofon</h2>
+            <p class="text-sm text-base-content/70">Pilih bacaan dari kata dasar hingga cerita panjang maraton, lalu bacakan dengan suara jelas ke mikrofon.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-base-content/70">Peserta: <span id="read-setup-user" class="font-semibold text-primary">-</span></span>
+            <button type="button" id="read-custom-toggle-btn" class="btn btn-outline btn-secondary btn-sm whitespace-nowrap">
+              + Teks Kustom Panjang
+            </button>
+          </div>
+        </div>
+
+        <div id="read-browser-warn" class="hidden alert alert-warning text-sm" role="alert">
+          Browser ini belum mendukung pengenalan suara mikrofon (Web Speech API). Gunakan Google Chrome, Microsoft Edge, atau Safari agar mikrofon dapat menilai bacaan bahasa Jepang secara otomatis. Anda tetap bisa mendengar contoh audio dan berlatih membaca mandiri.
+        </div>
+
+        <!-- Custom Long Text Input Drawer -->
+        <div id="read-custom-panel" class="hidden card bg-base-100 border border-secondary shadow-sm">
+          <div class="card-body p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-primary">Masukkan Teks Bahasa Jepang Sendiri (Bebas Panjang)</h3>
+              <span class="text-xs text-base-content/60">Pisahkan kata/frasa dengan spasi, koma, atau baris baru</span>
+            </div>
+            <textarea
+              id="read-custom-input"
+              rows="5"
+              placeholder="Contoh:&#10;こんにちは わたしは りなです。&#10;きょうは とても いい てんきですね。"
+              class="read-textarea font-kana"
+            ></textarea>
+            <div id="read-custom-error" class="hidden alert alert-error py-2 text-xs" role="alert"></div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="read-custom-apply-btn" class="btn btn-secondary btn-sm text-white">Gunakan Teks Ini</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="read-layout">
+          <!-- Left Sidebar: Reading Library -->
+          <aside class="read-sidebar space-y-3">
+            <div class="flex flex-wrap items-center gap-1 p-1 bg-base-100 border border-base-300 rounded-lg">
+              <button type="button" data-read-level="all" class="read-filter-btn px-2.5 py-1 text-xs font-medium rounded-md bg-primary text-primary-content cursor-pointer whitespace-nowrap">Semua</button>
+              <button type="button" data-read-level="Dasar" class="read-filter-btn px-2.5 py-1 text-xs font-medium rounded-md text-base-content/70 hover:text-primary cursor-pointer whitespace-nowrap">Dasar</button>
+              <button type="button" data-read-level="Menengah" class="read-filter-btn px-2.5 py-1 text-xs font-medium rounded-md text-base-content/70 hover:text-primary cursor-pointer whitespace-nowrap">Menengah</button>
+              <button type="button" data-read-level="Panjang" class="read-filter-btn px-2.5 py-1 text-xs font-medium rounded-md text-base-content/70 hover:text-primary cursor-pointer whitespace-nowrap">Panjang</button>
+              <button type="button" data-read-level="Maraton" class="read-filter-btn px-2.5 py-1 text-xs font-medium rounded-md text-base-content/70 hover:text-primary cursor-pointer whitespace-nowrap">Maraton</button>
+            </div>
+            <div id="read-passage-list" class="read-passage-list"></div>
+          </aside>
+
+          <!-- Main Reader Stage -->
+          <div class="read-stage space-y-5">
+            <div class="card bg-base-100 border border-base-300 shadow-sm">
+              <div class="card-body p-5 sm:p-6 space-y-4">
+                <!-- Passage Header -->
+                <div class="flex flex-wrap items-start justify-between gap-3 border-b border-base-300 pb-4">
+                  <div class="space-y-1">
+                    <h3 id="read-title" class="text-lg sm:text-xl font-bold text-primary">-</h3>
+                    <div id="read-meta" class="font-mono-num text-xs text-secondary font-medium">-</div>
+                    <p id="read-desc" class="text-xs text-base-content/70"></p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="read-sample-play-btn" class="btn btn-outline btn-primary btn-xs px-3 whitespace-nowrap">Dengar Contoh</button>
+                    <button type="button" id="read-sample-slow-btn" class="btn btn-outline btn-primary btn-xs px-3 whitespace-nowrap">Pelan (0.65×)</button>
+                    <button type="button" id="read-sample-stop-btn" class="hidden btn btn-error btn-xs px-3 text-white whitespace-nowrap">Hentikan Audio</button>
+                  </div>
+                </div>
+
+                <!-- Display Options -->
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="flex flex-wrap items-center gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                      <input type="checkbox" id="read-romaji-toggle" class="checkbox checkbox-primary checkbox-xs" checked />
+                      <span>Tampilkan Romaji</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                      <input type="checkbox" id="read-trans-toggle" class="checkbox checkbox-primary checkbox-xs" />
+                      <span>Tampilkan Terjemahan</span>
+                    </label>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <label for="read-size-select" class="text-base-content/70 whitespace-nowrap">Ukuran Teks:</label>
+                    <select id="read-size-select" class="select select-bordered select-xs bg-base-100">
+                      <option value="read-size-md">Normal</option>
+                      <option value="read-size-lg" selected>Besar</option>
+                      <option value="read-size-xl">Sangat Besar</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Progress & Reading Metrics -->
+                <div class="space-y-2 p-3 rounded-lg bg-base-200 border border-base-300">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num">
+                    <span id="read-progress-text" class="font-semibold text-primary">0 / 0 frasa (0%)</span>
+                    <div class="flex flex-wrap items-center gap-3 text-base-content/75">
+                      <span id="read-chars-count">0 / 0 huruf</span>
+                      <span id="read-cpm">0 huruf/mnt</span>
+                      <span id="read-timer" class="font-semibold text-primary">00:00</span>
+                    </div>
+                  </div>
+                  <progress id="read-progress-bar" class="progress progress-secondary w-full" value="0" max="100"></progress>
+                </div>
+
+                <!-- Translation Box -->
+                <div id="read-translation-wrap" class="hidden p-3.5 rounded-lg bg-base-200 border border-base-300 text-xs text-base-content/75 read-translation">
+                  <div class="font-semibold text-primary mb-1">Terjemahan Bahasa Indonesia:</div>
+                  <p id="read-translation-text"></p>
+                </div>
+
+                <!-- Interactive Clickable Japanese Segments -->
+                <div class="read-box">
+                  <div class="text-xs text-base-content/60 mb-3">
+                    Klik frasa mana saja untuk mendengar pelafalannya atau lompat ke posisi tersebut.
+                  </div>
+                  <div id="read-segments" class="read-segments-flow read-size-lg"></div>
+                </div>
+
+                <!-- Microphone Control Panel -->
+                <div class="read-mic-panel space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span id="read-mic-dot" class="read-mic-dot" aria-hidden="true"></span>
+                      <span id="read-mic-status" class="text-xs sm:text-sm font-medium text-base-content/70">
+                        Siap merekam. Tekan Mulai Mikrofon lalu bacakan teks di atas.
+                      </span>
+                    </div>
+                    <div class="read-level-track" title="Level suara mikrofon">
+                      <div id="read-mic-level" class="read-level-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="read-transcript-box">
+                    <div class="text-xs font-semibold text-base-content/60 mb-1">Transkrip Suara Mikrofon (ja-JP):</div>
+                    <div class="font-kana text-sm leading-relaxed">
+                      <span id="read-transcript-final" class="text-primary">Hasil suara mikrofon akan muncul di sini saat Anda membaca...</span>
+                      <span id="read-transcript-interim" class="text-secondary font-medium"></span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" id="read-mic-start-btn" class="btn btn-secondary text-white px-5 gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                          <line x1="12" y1="19" x2="12" y2="23"></line>
+                          <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        <span>Mulai Mikrofon</span>
+                      </button>
+                      <button type="button" id="read-mic-stop-btn" class="hidden btn btn-error text-white px-5 gap-2">
+                        <span>Jeda Mikrofon</span>
+                      </button>
+                      <button type="button" id="read-manual-skip-btn" class="btn btn-outline btn-primary btn-sm whitespace-nowrap" title="Tandai frasa aktif sudah terbaca jika suara tidak terdeteksi">
+                        Tandai Terbaca →
+                      </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" id="read-reset-btn" class="btn btn-ghost btn-sm whitespace-nowrap">Ulangi</button>
+                      <button type="button" id="read-finish-btn" class="btn btn-primary btn-sm whitespace-nowrap">Selesai &amp; Simpan</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reading Session Result Summary -->
+            <div id="read-result-box" class="hidden card bg-base-100 border border-success shadow-sm">
+              <div class="card-body p-5 sm:p-6 space-y-4 text-center">
+                <div class="space-y-1">
+                  <div class="font-kana text-4xl font-bold text-secondary">お疲れ様</div>
+                  <h4 class="text-xl font-bold text-primary">Sesi Latihan Membaca Tersimpan!</h4>
+                  <p class="text-xs text-base-content/70">Peserta: <span id="read-res-user" class="font-semibold text-primary">-</span></p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                  <div class="p-3 rounded-lg bg-base-200">
+                    <div class="text-xs text-base-content/65">Frasa Terbaca</div>
+                    <div id="read-res-score" class="font-mono-num text-lg font-bold text-primary">0 / 0</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-base-200">
+                    <div class="text-xs text-base-content/65">Akurasi</div>
+                    <div id="read-res-acc" class="font-mono-num text-lg font-bold text-success">0%</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-base-200">
+                    <div class="text-xs text-base-content/65">Durasi</div>
+                    <div id="read-res-time" class="font-mono-num text-lg font-bold text-primary">00:00</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-base-200">
+                    <div class="text-xs text-base-content/65">Kecepatan</div>
+                    <div id="read-res-cpm" class="font-mono-num text-lg font-bold text-secondary">0</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <button type="button" id="read-res-retry-btn" class="btn btn-secondary btn-sm text-white">Baca Ulang</button>
+                  <button type="button" id="read-res-history-btn" class="btn btn-outline btn-primary btn-sm">Lihat Riwayat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ─── 5. RIWAYAT SCREEN ─── -->
       <section id="screen-history" class="screen hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-base-300">
@@ -791,6 +1219,60 @@
             </div>
             <div id="history-empty" class="hidden py-8 text-center text-sm text-base-content/60">
               Belum ada riwayat tes tersimpan di browser ini. Mulai kerjakan tes untuk melihat hasil Anda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Match Game History Table -->
+        <div class="card bg-base-100 border border-base-300 shadow-sm">
+          <div class="card-body p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-primary">Riwayat Game Mencocokkan</h3>
+            <div class="overflow-x-auto">
+              <table class="table table-zebra table-sm w-full">
+                <thead>
+                  <tr class="text-xs text-base-content/70">
+                    <th>Tanggal &amp; Jam</th>
+                    <th>Peserta</th>
+                    <th>Pilihan</th>
+                    <th>Mode</th>
+                    <th class="text-right">Pasangan</th>
+                    <th class="text-right">Salah</th>
+                    <th class="text-right">Waktu</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-match-tbody" class="text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+            <div id="history-match-empty" class="hidden py-6 text-center text-sm text-base-content/60">
+              Belum ada riwayat game mencocokkan di browser ini.
+            </div>
+          </div>
+        </div>
+
+        <!-- Reading Practice History Table -->
+        <div class="card bg-base-100 border border-base-300 shadow-sm">
+          <div class="card-body p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-primary">Riwayat Latihan Membaca (Mikrofon)</h3>
+            <div class="overflow-x-auto">
+              <table class="table table-zebra table-sm w-full">
+                <thead>
+                  <tr class="text-xs text-base-content/70">
+                    <th>Tanggal &amp; Jam</th>
+                    <th>Peserta</th>
+                    <th>Bacaan</th>
+                    <th>Level</th>
+                    <th class="text-right">Frasa</th>
+                    <th class="text-right">Akurasi</th>
+                    <th class="text-right">Kecepatan</th>
+                    <th class="text-right">Durasi</th>
+                  </tr>
+                </thead>
+                <tbody id="history-reading-tbody" class="text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+            <div id="history-reading-empty" class="hidden py-6 text-center text-sm text-base-content/60">
+              Belum ada riwayat latihan membaca mikrofon di browser ini.
             </div>
           </div>
         </div>
@@ -874,6 +1356,9 @@
   <script src="./public/js/audio-ui.js"></script>
   <script src="./public/js/storage.js"></script>
   <script src="./public/js/stroke-ui.js"></script>
+  <script src="./public/js/match-game.js"></script>
+  <script src="./public/js/reading-data.js"></script>
+  <script src="./public/js/reading-practice.js"></script>
   <script src="./public/js/app.js"></script>
 </body>
 </html>

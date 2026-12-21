@@ -3,7 +3,9 @@ window.CSIStorage = (() => {
     CURRENT_USER: 'csi_hirakata_current_user',
     PROFILES: 'csi_hirakata_profiles',
     TEST_HISTORY: 'csi_hirakata_test_history',
-    WRITING_MASTERY: 'csi_hirakata_writing_mastery'
+    WRITING_MASTERY: 'csi_hirakata_writing_mastery',
+    MATCH_HISTORY: 'csi_hirakata_match_history',
+    READING_HISTORY: 'csi_hirakata_reading_history'
   };
 
   function safeParse(raw, fallback) {
@@ -135,6 +137,90 @@ window.CSIStorage = (() => {
     };
   }
 
+  function getAllMatchHistory() {
+    return safeParse(localStorage.getItem(KEYS.MATCH_HISTORY), []);
+  }
+
+  function getMatchHistory(userName) {
+    const all = getAllMatchHistory();
+    if (!userName) return all;
+    return all.filter((r) => (r.userName || '').toLowerCase() === userName.toLowerCase());
+  }
+
+  function saveMatchResult(entry) {
+    const all = getAllMatchHistory();
+    const userFromBrowser = getCurrentUser() || 'Peserta';
+    const record = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      userName: entry.userName || userFromBrowser,
+      dateISO: new Date().toISOString(),
+      categoryLabel: entry.categoryLabel,
+      scriptLabel: entry.scriptLabel,
+      modeLabel: entry.modeLabel,
+      matched: entry.matched,
+      total: entry.total,
+      mistakes: entry.mistakes,
+      durationSec: entry.durationSec,
+      won: Boolean(entry.won)
+    };
+    all.unshift(record);
+    localStorage.setItem(KEYS.MATCH_HISTORY, JSON.stringify(all.slice(0, 100)));
+    return record;
+  }
+
+  function clearMatchHistory(userName) {
+    if (!userName) {
+      localStorage.removeItem(KEYS.MATCH_HISTORY);
+      return;
+    }
+    const remaining = getAllMatchHistory().filter(
+      (r) => (r.userName || '').toLowerCase() !== userName.toLowerCase()
+    );
+    localStorage.setItem(KEYS.MATCH_HISTORY, JSON.stringify(remaining));
+  }
+
+  function getAllReadingHistory() {
+    return safeParse(localStorage.getItem(KEYS.READING_HISTORY), []);
+  }
+
+  function getReadingHistory(userName) {
+    const all = getAllReadingHistory();
+    if (!userName) return all;
+    return all.filter((r) => (r.userName || '').toLowerCase() === userName.toLowerCase());
+  }
+
+  function saveReadingResult(entry) {
+    const all = getAllReadingHistory();
+    const userFromBrowser = getCurrentUser() || 'Peserta';
+    const record = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      userName: entry.userName || userFromBrowser,
+      dateISO: new Date().toISOString(),
+      passageTitle: entry.passageTitle,
+      levelLabel: entry.levelLabel,
+      matched: entry.matched,
+      total: entry.total,
+      charsRead: entry.charsRead || 0,
+      accuracy: entry.accuracy,
+      durationSec: entry.durationSec || 0,
+      cpm: entry.cpm || 0
+    };
+    all.unshift(record);
+    localStorage.setItem(KEYS.READING_HISTORY, JSON.stringify(all.slice(0, 100)));
+    return record;
+  }
+
+  function clearReadingHistory(userName) {
+    if (!userName) {
+      localStorage.removeItem(KEYS.READING_HISTORY);
+      return;
+    }
+    const remaining = getAllReadingHistory().filter(
+      (r) => (r.userName || '').toLowerCase() !== userName.toLowerCase()
+    );
+    localStorage.setItem(KEYS.READING_HISTORY, JSON.stringify(remaining));
+  }
+
   return {
     getCurrentUser,
     setCurrentUser,
@@ -147,6 +233,14 @@ window.CSIStorage = (() => {
     getWritingMastery,
     markWritingMastered,
     clearWritingMastery,
+    getAllMatchHistory,
+    getMatchHistory,
+    saveMatchResult,
+    clearMatchHistory,
+    getAllReadingHistory,
+    getReadingHistory,
+    saveReadingResult,
+    clearReadingHistory,
     getUserSummary
   };
 })();
