@@ -1,5 +1,5 @@
 window.MatchGame = (() => {
-  const { KanaData, KanaAudio, CSIStorage } = window;
+  const { KanaData, KanaAudio, CSIStorage, KanaTaunts } = window;
 
   const MAX_MISTAKES = 3;
   const ROUND_SIZE = 5;
@@ -534,12 +534,7 @@ window.MatchGame = (() => {
       rightWrap.appendChild(btn);
     });
 
-    setGameFeedback(
-      state.mode === 'audio2kana'
-        ? 'Klik kartu suara di kiri untuk mendengar, lalu pilih huruf yang sesuai di kanan.'
-        : 'Pilih satu kartu di kolom kiri dan pasangannya di kolom kanan.',
-      'neutral'
-    );
+    setGameFeedback('', 'neutral');
     updateHUD();
   }
 
@@ -671,8 +666,9 @@ window.MatchGame = (() => {
       }, 650);
     } else {
       const leftChances = MAX_MISTAKES - state.mistakes;
+      const tauntLine = KanaTaunts ? KanaTaunts.pick('matchWrong') : 'Belum cocok!';
       setGameFeedback(
-        `✗ Belum cocok (${state.mistakes}/${MAX_MISTAKES} salah · sisa ${leftChances} nyawa). Jawaban: ${correctRight.text} adalah pasangan dari ${leftItem.kana}.`,
+        `✗ ${tauntLine} (Sisa ${leftChances} nyawa · Jawaban: ${leftItem.kana} = ${correctRight.text})`,
         'err'
       );
       state.wrongTimeoutId = setTimeout(() => {
@@ -710,6 +706,12 @@ window.MatchGame = (() => {
     $('match-go-progress').textContent = `${state.totalMatched} / ${state.totalPairs}`;
     $('match-go-round').textContent = `Ronde ${state.roundIdx + 1} / ${state.rounds.length}`;
     $('match-go-time').textContent = formatTimer(state.elapsedSec);
+
+    if (KanaTaunts) {
+      const taunt = KanaTaunts.pick('gameOver');
+      $('match-go-taunt-quote').textContent = `"${taunt.quote}"`;
+      $('match-go-taunt-challenge').textContent = taunt.challenge;
+    }
 
     const list = $('match-go-wrongs');
     list.innerHTML = '';

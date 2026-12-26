@@ -1,5 +1,5 @@
 window.ReadingPractice = (() => {
-  const { ReadingData, KanaAudio, CSIStorage } = window;
+  const { ReadingData, KanaAudio, CSIStorage, KanaTaunts } = window;
   const $ = (id) => document.getElementById(id);
 
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -111,7 +111,6 @@ window.ReadingPractice = (() => {
     const totalChars = ReadingData.getTotalChars(activePassage.segments);
     $('read-title').textContent = activePassage.title;
     $('read-meta').textContent = `${activePassage.script} · ${activePassage.level} · ${activePassage.segments.length} frasa · ${totalChars} huruf`;
-    $('read-desc').textContent = activePassage.desc || '';
 
     const transWrap = $('read-translation-wrap');
     const transText = $('read-translation-text');
@@ -230,7 +229,7 @@ window.ReadingPractice = (() => {
     finalizedTranscript = '';
     lastInterimTranscript = '';
     stopTimer();
-    $('read-transcript-final').textContent = 'Hasil suara mikrofon akan muncul di sini saat Anda membaca...';
+    $('read-transcript-final').textContent = '-';
     $('read-transcript-interim').textContent = '';
     $('read-result-box').classList.add('hidden');
     if (redraw) {
@@ -526,9 +525,9 @@ window.ReadingPractice = (() => {
     }
     syncMicButtons(false);
     if (elapsedSec > 0 && matchedSet.size < (activePassage ? activePassage.segments.length : 0)) {
-      setStatus('Mikrofon dijeda. Tekan Mulai Mikrofon untuk melanjutkan dari posisi terakhir.', 'neutral');
+      setStatus('Dijeda', 'neutral');
     } else if (elapsedSec === 0) {
-      setStatus('Siap merekam. Tekan Mulai Mikrofon lalu bacakan teks di atas.', 'neutral');
+      setStatus('Siap', 'neutral');
     }
   }
 
@@ -613,6 +612,18 @@ window.ReadingPractice = (() => {
       setStatus('Sesi latihan membaca selesai dan disimpan ke riwayat browser.', 'ok');
     }
 
+    const tauntBox = $('read-res-taunt-box');
+    if (tauntBox) {
+      if (accuracy < 75 && KanaTaunts) {
+        const taunt = KanaTaunts.pick('readLow');
+        $('read-res-taunt-quote').textContent = `"${taunt.quote}"`;
+        $('read-res-taunt-challenge').textContent = taunt.challenge;
+        tauntBox.classList.remove('hidden');
+      } else {
+        tauntBox.classList.add('hidden');
+      }
+    }
+
     $('read-res-user').textContent = user;
     $('read-res-score').textContent = `${matched} / ${total}`;
     $('read-res-acc').textContent = `${accuracy}%`;
@@ -660,7 +671,7 @@ window.ReadingPractice = (() => {
       stopRecording();
       stopSampleAudio();
       resetProgress(true);
-      setStatus('Siap merekam. Tekan Mulai Mikrofon lalu bacakan teks di atas.', 'neutral');
+      setStatus('Siap', 'neutral');
     });
     $('read-finish-btn').addEventListener('click', () => finishSession(false));
     $('read-manual-skip-btn').addEventListener('click', () => {
@@ -685,7 +696,7 @@ window.ReadingPractice = (() => {
     // Result actions
     $('read-res-retry-btn').addEventListener('click', () => {
       resetProgress(true);
-      setStatus('Siap merekam. Tekan Mulai Mikrofon lalu bacakan teks di atas.', 'neutral');
+      setStatus('Siap', 'neutral');
     });
     $('read-res-history-btn').addEventListener('click', () => {
       if (onViewHistoryCb) onViewHistoryCb();

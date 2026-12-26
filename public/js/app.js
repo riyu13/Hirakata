@@ -1,5 +1,5 @@
 (() => {
-  const { KanaData, KanaAudio, CSIStorage, StrokeUI, MatchGame, ReadingPractice } = window;
+  const { KanaData, KanaAudio, CSIStorage, StrokeUI, MatchGame, ReadingPractice, KanaTaunts } = window;
 
   let currentScreen = 'flashcard';
   let strokeReady = false;
@@ -636,7 +636,7 @@
   function startGuidedForCurrent(item) {
     if (writeQuizCtrl) writeQuizCtrl.destroy();
     const showOutline = $('write-outline-toggle').checked;
-    setWriteFeedback('Tarik garis mengikuti urutan dan arah goresan yang benar.', 'neutral');
+    setWriteFeedback('', 'neutral');
 
     writeQuizCtrl = StrokeUI.createWritingQuiz($('write-quiz-canvas'), item.k, {
       showOutline,
@@ -649,7 +649,8 @@
       },
       onMistake: ({ strokeNum, mistakes }) => {
         $('write-mistake-counter').textContent = `Kesalahan: ${mistakes}`;
-        setWriteFeedback(`✗ Urutan atau arah goresan ke-${strokeNum} kurang tepat, coba lagi.`, 'err');
+        const tease = KanaTaunts ? KanaTaunts.pick('writeWrong') : 'Urutan atau arah goresan kurang tepat, coba lagi.';
+        setWriteFeedback(`✗ Goresan ke-${strokeNum}: ${tease}`, 'err');
       },
       onFinish: ({ totalStrokes, mistakes, accuracy }) => {
         $('write-stroke-counter').textContent = `Goresan: ${totalStrokes} / ${totalStrokes}`;
@@ -950,7 +951,8 @@
       btn.classList.remove('btn-outline', 'border-base-300', 'bg-base-100');
       btn.classList.add('btn-error', 'text-white');
       testMissed.push(q);
-      fb.textContent = `✗ Salah. Jawaban benar: ${q.k} (${q.r})`;
+      const tease = KanaTaunts ? KanaTaunts.pick('testWrong') : 'Salah.';
+      fb.textContent = `✗ ${tease} Jawaban benar: ${q.k} (${q.r})`;
       fb.classList.add('text-error');
     }
     setTimeout(() => {
@@ -987,7 +989,8 @@
     } else {
       inp.classList.add('input-error');
       testMissed.push(q);
-      fb.textContent = `✗ Salah. Jawaban benar: ${q.k} (${q.r})`;
+      const tease = KanaTaunts ? KanaTaunts.pick('testWrong') : 'Salah.';
+      fb.textContent = `✗ ${tease} Jawaban benar: ${q.k} (${q.r})`;
       fb.classList.add('text-error');
     }
     setTimeout(() => {
@@ -1042,8 +1045,20 @@
     $('result-correct').textContent = String(testCorrect);
     $('result-total').textContent = String(testQ.length);
     $('result-kana').textContent = pct >= 80 ? '合格' : pct >= 50 ? '頑張れ' : '練習';
-    $('result-title').textContent = pct >= 80 ? 'Luar Biasa!' : pct >= 50 ? 'Terus Berlatih!' : 'Perlu Lebih Banyak Latihan';
+    $('result-title').textContent = pct >= 80 ? 'Luar Biasa!' : pct >= 50 ? 'Masih Nanggung Nih!' : 'Belum Cukup Buat ke Jepang!';
     $('result-meta').textContent = `Akurasi ${pct}% · ${testQ.length} soal · ${saved.typeLabel} (${saved.levelLabel})`;
+
+    const tauntBox = $('result-taunt-box');
+    if (tauntBox) {
+      if (pct < 80 && KanaTaunts) {
+        const taunt = KanaTaunts.pick(pct < 60 ? 'testLow' : 'testMid');
+        $('result-taunt-quote').textContent = `"${taunt.quote}"`;
+        $('result-taunt-challenge').textContent = taunt.challenge;
+        tauntBox.classList.remove('hidden');
+      } else {
+        tauntBox.classList.add('hidden');
+      }
+    }
 
     const ml = $('missed-list');
     ml.innerHTML = '';

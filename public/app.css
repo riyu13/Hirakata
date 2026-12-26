@@ -35,7 +35,7 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Karla', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--csi-canvas);
   color: var(--csi-ink);
   min-height: 100vh;
@@ -68,11 +68,11 @@ a {
 
 /* Typography helpers */
 .font-kana {
-  font-family: 'Shippori Mincho', 'Noto Sans JP', serif;
+  font-family: 'Klee One', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
 }
 
 .font-mono-num {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1235,6 +1235,30 @@ dialog.modal::backdrop {
   border: 1px solid var(--csi-border);
   background-color: var(--csi-surface);
   min-height: 3.75rem;
+}
+
+/* Playful Taunt + Challenge Callout */
+.taunt-box {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed rgba(227, 107, 19, 0.7);
+  background-color: rgba(227, 107, 19, 0.08);
+  text-align: center;
+}
+
+.taunt-quote {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--csi-navy);
+  line-height: 1.4;
+}
+
+.taunt-challenge {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--csi-orange-dark);
+  line-height: 1.4;
 }
 
 @keyframes read-pulse {
